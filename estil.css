@@ -293,3 +293,18 @@ h1.titol {
     padding: 0.5em 0.7em;
     color: #724F8F;
 }
+
+/* Reproductor d'MP3 fix a la part de baix */
+#reproductor {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em 0.8em;
+    padding: 0.5em 0.8em;
+    background: #D9D9D9; border-top: 2px solid #724F8F;
+    font-family: arial, helvetica, sans-serif; font-size: 10pt;
+}
+#reproductor[hidden] { display: none; }
+#repr-nom { font-weight: bold; color: #724F8F; flex: 1 1 14em; }
+#repr-audio { flex: 2 1 18em; max-width: 34em; height: 2.4em; }
+#repr-baixa { color: #724F8F; }
+#repr-tanca { border: none; background: none; font-size: 1.2em; cursor: pointer; }
+body.amb-reproductor { padding-bottom: 5em; }
