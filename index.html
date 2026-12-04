@@ -3835,11 +3835,12 @@
 </ul>
 </small>
 <hr>
-<p class="atencio"><b>ATENCIÓ:</b> <small>Els MP3 sonen al reproductor de la part de baix de la pàgina; per desar-los, feu servir «Descarrega» al reproductor o botó dret sobre l'enllaç i «Desa l'enllaç com...». Els MIDI i altres fitxers es descarreguen directament.</small></p>
+<p class="atencio"><b>ATENCIÓ:</b> <small>Els MP3 sonen al reproductor de la part de baix de la pàgina; per desar-los, feu servir «Descarrega» al reproductor o botó dret sobre l'enllaç i «Desa l'enllaç com...». Els MIDI també sonen al reproductor (el primer cop triga uns segons a carregar els sons).</small></p>
 </div>
 </div>
 <div id="reproductor" hidden>
 <span id="repr-nom"></span>
+<span id="repr-estat"></span>
 <audio id="repr-audio" controls preload="none"></audio>
 <a id="repr-baixa" href="#" download>Descarrega</a>
 <button type="button" id="repr-tanca" aria-label="Tanca el reproductor">✕</button>
@@ -3860,27 +3861,78 @@ document.addEventListener('click',function(ev){
 window.addEventListener('hashchange',function(){ obreTemporada(location.hash); });
 obreTemporada(location.hash);
 
-/* Reproductor: els enllaços a MP3 sonen aquí, sense sortir de la pàgina */
+/* Reproductor: els MP3 i els MIDI sonen aquí, sense sortir de la pàgina.
+   Els MIDI fan servir html-midi-player (js/midi-player.js), que es carrega el primer cop que se'n clica un. */
 (function(){
   var box=document.getElementById('reproductor'), au=document.getElementById('repr-audio'),
-      nom=document.getElementById('repr-nom'), baixa=document.getElementById('repr-baixa');
+      nom=document.getElementById('repr-nom'), baixa=document.getElementById('repr-baixa'),
+      estat=document.getElementById('repr-estat'), midi=null, carrega=null;
   if(!box) return;
-  document.addEventListener('click',function(ev){
-    if(ev.defaultPrevented || ev.button!==0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-    var a=ev.target.closest ? ev.target.closest('a[href]') : null;
-    if(!a || a.id==='repr-baixa' || !/\.mp3$/i.test(a.getAttribute('href'))) return;
-    ev.preventDefault();
+  function titol(a){
     var li=a.closest('details li'), peca='';
     while(li){ var b=li.querySelector('b'); if(b && li.parentElement.closest('li')===null){ peca=b.textContent.replace(/[\s,.:]+$/,''); break; } li=li.parentElement.closest('li'); }
     var etiqueta=a.textContent.trim(), sub=a.closest('li');
     if(sub && sub.parentElement.closest('li')){ var m=sub.textContent.match(/^\s*([^:,]{2,30}):/); if(m && !/^m[uú]sica$/i.test(m[1].trim())) etiqueta=m[1].trim()+': '+etiqueta; }
-    nom.textContent=(peca? peca+' — ' : '')+etiqueta;
-    au.src=a.getAttribute('href'); baixa.href=a.getAttribute('href');
+    return (peca? peca+' — ' : '')+etiqueta;
+  }
+  function aturaMidi(){ if(midi){ try{ midi.stop(); }catch(e){} midi.hidden=true; } }
+  function aturaAudio(){ au.pause(); au.removeAttribute('src'); au.load(); au.hidden=true; }
+  function carregaMidi(){
+    if(!carrega){
+      carrega=new Promise(function(ok,ko){
+        var s=document.createElement('script'); s.src='js/midi-player.js';
+        s.onload=function(){ customElements.whenDefined('midi-player').then(ok); };
+        s.onerror=ko; document.head.appendChild(s);
+      });
+    }
+    return carrega;
+  }
+  function obre(a){
+    nom.textContent=titol(a); baixa.href=a.getAttribute('href');
     box.hidden=false; document.body.classList.add('amb-reproductor');
-    var pr=au.play(); if(pr && pr.catch) pr.catch(function(){});
+  }
+  document.addEventListener('click',function(ev){
+    if(ev.defaultPrevented || ev.button!==0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var a=ev.target.closest ? ev.target.closest('a[href]') : null;
+    if(!a || a.closest('#reproductor')) return;
+    var href=a.getAttribute('href');
+    if(/\.mp3$/i.test(href)){
+      ev.preventDefault(); aturaMidi(); obre(a); estat.textContent='';
+      au.hidden=false; au.src=href;
+      var pr=au.play(); if(pr && pr.catch) pr.catch(function(){});
+    } else if(/\.midi?$/i.test(href)){
+      if(!window.customElements || !window.Promise) return;   /* navegador antic: es descarrega */
+      ev.preventDefault(); aturaAudio(); obre(a);
+      estat.textContent='Carregant el reproductor MIDI…';
+      carregaMidi().then(function(){
+        if(!midi){
+          midi=document.createElement('midi-player'); midi.id='repr-midi';
+          midi.setAttribute('sound-font','');
+          au.parentNode.insertBefore(midi,au);
+          midi.addEventListener('note',function(){ if(midi.soundFont!==null && estat.textContent) estat.textContent=''; });
+        }
+        midi.hidden=false;
+        try{ midi.stop(); }catch(e){}
+        estat.textContent='Carregant els sons… (el primer cop triga uns segons)';
+        midi.src=href;
+        var engegat=false, mon=function(){ engegat=true; midi.removeEventListener('note',mon); };
+        midi.addEventListener('note',mon);
+        setTimeout(function(){ try{ midi.start(); }catch(e){} }, 300);
+        /* Si els sons d'instrument no arriben (sense connexió amb Google), es passa a un so simplificat */
+        setTimeout(function(){
+          if(engegat || midi.src!==href || midi.soundFont===null) return;
+          estat.textContent='No s\'han pogut baixar els sons d\'instrument: so simplificat.';
+          var ja=function(){ midi.removeEventListener('load',ja); try{ midi.start(); }catch(e){} };
+          midi.addEventListener('load',ja);
+          midi.soundFont=null;
+        }, 15000);
+      }, function(){
+        estat.textContent='No s\'ha pogut carregar el reproductor MIDI: feu servir «Descarrega».';
+      });
+    }
   });
   document.getElementById('repr-tanca').addEventListener('click',function(){
-    au.pause(); au.removeAttribute('src'); au.load(); box.hidden=true; document.body.classList.remove('amb-reproductor');
+    aturaAudio(); aturaMidi(); estat.textContent=''; box.hidden=true; document.body.classList.remove('amb-reproductor');
   });
 })();
 

@@ -308,3 +308,7 @@ h1.titol {
 #repr-baixa { color: #724F8F; }
 #repr-tanca { border: none; background: none; font-size: 1.2em; cursor: pointer; }
 body.amb-reproductor { padding-bottom: 5em; }
+#repr-estat { font-size: 0.9em; font-style: italic; }
+#repr-estat:empty { display: none; }
+#repr-midi { flex: 2 1 18em; max-width: 34em; }
+#repr-midi[hidden], #repr-audio[hidden] { display: none; }
