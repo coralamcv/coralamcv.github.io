@@ -1,0 +1,5 @@
+# Fitxers del sistema que no s'han de publicar
+.DS_Store
+._*
+*~
+*.bak

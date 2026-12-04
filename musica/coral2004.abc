@@ -1,0 +1,159 @@
+X:1
+T: Nesta rua
+C: arr. Heitor Villa-Lobos
+M: 2/4
+V:1  program 1 23
+V:2   program 1 53
+L:1/8
+Q:140
+K:Eb
+V:1 x2 GG |c-c GE|CG BA|G2 D2|
+w: Nes-ta ru-a, nes-ta ru-a tem un bos-que
+V:2 x2 GF|E-E DC|CE DC|=B,2- =B,2|
+%
+V:1 z2 GG |d-d =BG|AG ed|c4|| z2 GG|
+w: Que se cha-ma, que se cha-ma so-li-d\~ao; Den-tro
+V:2 z2 =B,=B,|(AG) FD|=B,D GF|E4|| z2 GF|
+%
+V:1 |:c-c ed|cB AG|(B2A2)|z2 GF|G2 d=B|
+w: de-le, den-tro de-le mo-ra~um an-jo Que, rou-bou, que rou-
+V:2 |:(E-E) GF|=E_D CB,|_D2 C2|z2 E=D| E2 AG|
+%
+V:1 GF ED|1 C4-|C z GG:|2 -C z GG|C4-|C2 z2|| 
+w: bou meu co-ra-c\~ao._ Den-tro -Si~eu rou _
+V:2 ED GG|1 C4- |C z GF :|2 C z GF | C4-| C2 z2||
+
+X:2
+T: Model a dos veus
+C: autor
+M: 2/4
+V:1  program 1 52
+V:2   program 1 53
+L:1/8
+Q:56
+K:Eb
+V:1 x4|x4|x4|x4|]
+V:2 x4|x4|x4|x4|]
+
+X:3
+T: Nesta rua
+T: Soprano
+C: arr. Heitor Villa-Lobos
+M: 2/4
+L:1/8
+Q: 140 
+K:Eb  
+%%MIDI: program 1 23
+ x2 GG |c-c GE|CG BA|G2 D2|
+%
+z2 GG |d-d =BG|AG ed|c4|| z2 GG|
+%
+ |:c-c ed|cB AG|(B2A2)|z2 GF|G2 d=B|
+%
+GF ED|1 C4-|C z GG:|2 -C z GG|C4-|C2 z2|| 
+
+X:4
+T: Nesta rua
+T: Baix
+C: arr. Heitor Villa-Lobos
+M: 2/4
+L:1/8
+Q:140
+K:Eb
+%%MIDI: program 1 53
+x2 GF|E-E DC|CE DC|=B,2- =B,2|
+%
+z2 =B,=B,|(AG) FD|=B,D GF|E4|| z2 GF|
+%
+|:(E-E) GF|=E_D CB,|_D2 C2|z2 E=D| E2 AG|
+%
+ED GG|1 C4- |C z GF :|2 C z GF | C4-| C2 z2||
+
+X:5
+T: O Dolces Campanes ...
+T: Canon
+C: Popular Holandesa
+M:C|
+L:1/4
+Q:120
+K:F
+%%MIDI: program 1 23
+x3 "(1)"F| F2 C A| G2 F G| A c B A|
+G3 c| B/A/ G/F/ G c| B/A/ G/F/ G c|
+B/A/ G/F/ G B| A3 "(2)"A| AAA G/F/| E C D E|
+F A G F|F E/D/ E2| F3 E|F3 E|F3 E|
+F3 "(3)"c| c2 cc| c>B A C| CCCC|
+C4|D3 C| D3 C| D3 C| F3x:|
+
+
+X:6
+T: La pres\'o de Lleida
+T: Primera veu (soprano)
+C: Popular Catalana
+M:6/8
+L:1/8
+Q:200
+K:Am
+%%MIDI: program 1 23
+E| A2 c BcB| A3 A2 E| A2 c BcB| A3-A2 c|e2 e d2 e|
+ cB c eee| d B2-B2 B| e2 e d2 e| Bcd eBc| A3-A z|]
+
+X:7
+T: La pres\'o de Lleida
+T: Segona veu (baix - contralt)
+C: Popular Catalana
+M:6/8
+L:1/8
+Q:200
+K:Am
+%%MIDI: program 1 23
+E|C3 D3| C3-C2 E|C3 D3| C3-C2 A| (cA)A ^G2 A|
+AB c eee| dB^G E3| ^G3 E3| D3 ^G3 | A3-A z|]
+
+X:8
+T: La pres\'o de Lleida
+C: Popular Catalana
+M:6/8
+V:1  program 1 52
+V:2  program 1 53
+L:1/8
+Q:180
+K:Am
+%%MIDI: program 1 23
+V:1 E| A2 c BcB| A3 A2 E| A2 c BcB| A3-A2 c|e2 e d2 e|
+V:2 E|C3 D3| C3-C2 E|C3 D3| C3-C2 A| (cA)A ^G2 A|
+V:1 cB c eee| d B2-B2 B| e2 e d2 e| Bcd eBc| A3-A z|]
+V:2 AB c eee | dB^G E3| ^G3 E3| D3 ^G3 | A3-A z|]
+
+X:9
+T: La dama d'Arag\'o (soprano)
+C: Harm: Manuel Valls
+M:3/4
+L:1/8
+Q:180
+K:Am
+x2 c B| A2 c2 B A | B2 B2 c B| A2 c2 B A| B4 Sc d|
+e2 e2 d c| e2 d2 Sc B|| [M:2/4] c e d c||[M:3/4] B2 d2 c B|
+A2 c2 B A | ^G2 E2 c d|| [M:2/4] e e d c|| [M:3/4] B2 d2 c B| A4 x2 |]
+
+X:10
+T: La dama d'Arag\'o (contralt)
+C: Harm: Manuel Valls
+M:3/4
+L:1/8
+Q:180
+K:Am
+x2 E E | E2 E2 E E | E2 ^G2 E E | F2 A2 =G F| =G4 G G|
+G2 ^G2 G G | A2 ^G2 A G||[M:2/4] A c B A|| [M:3/4] ^G2 G2 E E |
+E2 E2 E E | F2 D2 E E || [M:2/4] E E E E || [M:3/4] E2 E2 E D| [C4E4]|]
+
+X:11
+T: La dama d'Arag\'o (baix)
+C: Harm: Manuel Valls
+M:3/4
+L:1/8
+Q:180
+K:Am
+x2 A, B, | C2 E2 D C | D2 E2 A, B, |CD EF B, C| D4 E D|
+C2 D2 B, C| F2 E2 C D||[M:2/4] E A, B, C|| [M:3/4] F2 E2 A, B,|
+C2 C2 D C| D2 B,2 A, B,||[M:2/4] C A, B, C||[M:3/4] D2 ^G,2 G, G,|A,4 x2|]
