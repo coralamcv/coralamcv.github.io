@@ -1,0 +1,8 @@
+# Web interna de la Coral de l'AMCV: no s'ha d'indexar.
+# La portada (index.html) porta l'etiqueta "noindex"; la resta de carpetes no s'han de rastrejar.
+User-agent: *
+Disallow: /musica/
+Disallow: /partitures/
+Disallow: /fotos/
+Disallow: /imatges/
+Disallow: /js/
