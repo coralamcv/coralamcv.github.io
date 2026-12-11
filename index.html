@@ -4205,7 +4205,15 @@ obreTemporada(location.hash);
   }
   var html='<h3 class="act-titol">Properes actuacions</h3>';
   html+= previstes.length ? '<ul>'+previstes.map(fitxa).join('')+'</ul>' : '<p class="act-buit">No hi ha cap actuació prevista de moment.</p>';
-  html+='<details class="act-fetes"><summary>Actuacions realitzades ('+fetes.length+')</summary>';
+  /* Mentre l'arxiu d'actuacions passades no estigui complet, es mostra un avís.
+     Per ensenyar-les, canvieu false per true. */
+  var MOSTRA_FETES=false;
+  if(!MOSTRA_FETES){
+    html+='<details class="act-fetes"><summary>Actuacions realitzades</summary>'+
+          '<p class="act-buit">En construcció: properament hi trobareu les actuacions i concerts dels darrers anys.</p></details>';
+    box.innerHTML=html;
+    fetes=[];
+  } else html+='<details class="act-fetes"><summary>Actuacions realitzades ('+fetes.length+')</summary>';
   var any='';
   fetes.forEach(function(a){
     var y=String(a.data||'').slice(0,4);
@@ -4213,8 +4221,7 @@ obreTemporada(location.hash);
     html+=fitxa(a);
   });
   if(any) html+='</ul>';
-  html+='</details>';
-  box.innerHTML=html;
+  if(MOSTRA_FETES){ html+='</details>'; box.innerHTML=html; }
   box.addEventListener('click',function(ev){
     var a=ev.target.closest ? ev.target.closest('a.act-peca') : null;
     if(!a) return;
