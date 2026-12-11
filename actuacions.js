@@ -5,6 +5,14 @@
    - enllac: adreça de fotos o vídeo (opcional); deixeu "" si no n'hi ha
    L'ordre no importa: la pàgina les ordena per data i separa les previstes de les fetes. */
 var ACTUACIONS = [
+  { data:"2026-12-20", hora:"18:00", lloc:"Església parroquial de Sant Fost", poblacio:"Sant Fost de Campsentelles",
+    motiu:"Concert de Nadal amb el Cor Ampacanta",
+    repertori:["Sanctus - Benedictus (Missa brevis)","Ave Verum","Cançó de bres per a una princesa negra","Santa Nit","Satin Doll","Allà en un pessebre","Els àngels de la glòria","El noi de la mare","El dimoni escuat"],
+    enllac:"", notes:"" },
+  { data:"2026-12-19", hora:"18:00", lloc:"Ateneu de Cerdanyola", poblacio:"Cerdanyola del Vallès",
+    motiu:"Concert de Nadal",
+    repertori:["Sanctus - Benedictus (Missa brevis)","Cançó de bres per a una princesa negra","Joia en el món","Santa Nit","Satin Doll","Allà en un pessebre","Els àngels de la glòria","El noi de la mare","El dimoni escuat"],
+    enllac:"", notes:"Possible bis: Santa Nit" },
   { data:"2024-12-01", hora:"", lloc:"Ateneu de Cerdanyola", poblacio:"Cerdanyola del Vallès",
     motiu:"Òpera Orfeo ed Euridice", repertori:["Orfeo ed Eurídice"],
     enllac:"https://photos.app.goo.gl/a7j3vV8U9oY4X28Z9", notes:"" },
