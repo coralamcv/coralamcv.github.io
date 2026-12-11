@@ -312,3 +312,27 @@ body.amb-reproductor { padding-bottom: 5em; }
 #repr-estat:empty { display: none; }
 #repr-midi { flex: 2 1 18em; max-width: 34em; }
 #repr-midi[hidden], #repr-audio[hidden] { display: none; }
+
+/* Actuacions i concerts (11/12/2026) */
+.actuacions {
+    margin: 0.5em 0.6em;
+    border: 1px solid #bfb3cc;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.85);
+}
+.actuacions > summary {
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.15em;
+    padding: 0.45em 0.7em;
+    background: #e6dcef;
+    border-radius: 4px;
+}
+.actuacions[open] > summary { border-bottom: 1px solid #bfb3cc; border-radius: 4px 4px 0 0; }
+.actuacions > summary:hover { color: #724F8F; }
+#act-contingut { padding: 0 0.7em 0.5em; }
+#act-contingut li { margin: 0.35em 0; }
+.act-titol { font-size: 1em; color: #724F8F; margin: 0.7em 0 0.2em; }
+.act-buit { margin: 0.3em 0 0.6em; font-style: italic; color: #555; }
+.act-fetes > summary { cursor: pointer; font-weight: bold; color: #724F8F; margin: 0.5em 0; }
+.act-any { font-size: 0.95em; margin: 0.6em 0 0.1em; border-bottom: 1px solid #ddd; }

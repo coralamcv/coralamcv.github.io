@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow, noarchive" />
 <link rel="stylesheet" type="text/css" href="estil.css">
+<script src="actuacions.js"></script>
 </head>
 <body style="background-color: rgb(255, 255, 255);">
 &nbsp;<br>
@@ -13,7 +14,8 @@
 <div class="capsalera">
 <h1 class="titol">P&agrave;gina de suport de la 'Coral de l'Agrupaci&oacute; Musical de Cerdanyola del Vall&egrave;s'</h1>
 <hr>
-<small>&nbsp;&nbsp;[<a href="#2627">2026/2027</a>]
+<small>&nbsp;&nbsp;[<a href="#actuacions">Actuacions</a>]&nbsp;&nbsp;
+						&nbsp;&nbsp;[<a href="#2627">2026/2027</a>]
 						&nbsp;&nbsp;[<a href="#2526">2025/2026</a>]
 						&nbsp;&nbsp;[<a href="#2425">2024/2025</a>]
 						&nbsp;&nbsp;[<a href="#2324">2023/2024</a>]
@@ -44,6 +46,10 @@
 <hr>
 </div>
 <div class="ind">
+<details class="actuacions" id="actuacions" open>
+<summary>ACTUACIONS I CONCERTS</summary>
+<div id="act-contingut"><noscript>Cal tenir el JavaScript activat per veure les actuacions.</noscript></div>
+</details>
 <div class="cercador">
 <label for="cerca">Cerca una peça:</label>
 <input type="search" id="cerca" placeholder="Títol o compositor (p. ex. gavina, Mozart)" autocomplete="off">
@@ -4159,6 +4165,64 @@ obreTemporada(location.hash);
     res.textContent = n ? n+(n==1?' peça trobada':' peces trobades') : 'Cap peça trobada';
   }
   inp.addEventListener('input',filtra);
+})();
+/* Actuacions i concerts: les dades són a actuacions.js */
+(function(){
+  var box=document.getElementById('act-contingut');
+  if(!box) return;
+  if(typeof ACTUACIONS==='undefined'){ box.textContent='No s\'han pogut carregar les actuacions.'; return; }
+  var mesos=['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];
+  function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function dataText(d){
+    var p=String(d||'').split('-');
+    if(p.length===3) return (+p[2])+'/'+(+p[1])+'/'+p[0];
+    if(p.length===2) return mesos[+p[1]-1]+' '+p[0];
+    return p[0]||'Data per confirmar';
+  }
+  function fi(d){ /* darrer dia possible de la data, per saber si ja ha passat */
+    var p=String(d||'').split('-');
+    if(p.length===3) return p.join('');
+    if(p.length===2) return p[0]+p[1]+'31';
+    return (p[0]||'9999')+'1231';
+  }
+  var avui=new Date(), hui=''+avui.getFullYear()+('0'+(avui.getMonth()+1)).slice(-2)+('0'+avui.getDate()).slice(-2);
+  var previstes=[], fetes=[];
+  ACTUACIONS.forEach(function(a){ (fi(a.data)>=hui ? previstes : fetes).push(a); });
+  previstes.sort(function(a,b){ return fi(a.data)<fi(b.data)?-1:1; });
+  fetes.sort(function(a,b){ return fi(a.data)>fi(b.data)?-1:1; });
+  function fitxa(a){
+    var lloc=[a.lloc,a.poblacio].filter(Boolean).join(', ');
+    var h='<li><b>'+esc(dataText(a.data))+(a.hora?' · '+esc(a.hora):'')+'</b> — <b>'+esc(a.motiu)+'</b>';
+    if(lloc) h+='<br><small>'+esc(lloc)+'</small>';
+    if(a.repertori && a.repertori.length){
+      h+='<br><small>Repertori: '+a.repertori.map(function(p){
+        return '<a href="#cerca" class="act-peca" data-peca="'+esc(p)+'">'+esc(p)+'</a>';
+      }).join(' · ')+'</small>';
+    }
+    if(a.enllac) h+='<br><small><a href="'+esc(a.enllac)+'" target="_blank">'+esc(a.notes||'Fotos / vídeo')+'</a></small>';
+    else if(a.notes) h+='<br><small>'+esc(a.notes)+'</small>';
+    return h+'</li>';
+  }
+  var html='<h3 class="act-titol">Properes actuacions</h3>';
+  html+= previstes.length ? '<ul>'+previstes.map(fitxa).join('')+'</ul>' : '<p class="act-buit">No hi ha cap actuació prevista de moment.</p>';
+  html+='<details class="act-fetes"><summary>Actuacions realitzades ('+fetes.length+')</summary>';
+  var any='';
+  fetes.forEach(function(a){
+    var y=String(a.data||'').slice(0,4);
+    if(y!==any){ if(any) html+='</ul>'; html+='<h4 class="act-any">'+esc(y)+'</h4><ul>'; any=y; }
+    html+=fitxa(a);
+  });
+  if(any) html+='</ul>';
+  html+='</details>';
+  box.innerHTML=html;
+  box.addEventListener('click',function(ev){
+    var a=ev.target.closest ? ev.target.closest('a.act-peca') : null;
+    if(!a) return;
+    ev.preventDefault(); ev.stopPropagation();
+    var c=document.getElementById('cerca');
+    c.value=a.getAttribute('data-peca').replace(/[()]/g,' ').replace(/\s+/g,' ').trim(); c.dispatchEvent(new Event('input'));
+    c.scrollIntoView({behavior:'smooth',block:'start'});
+  });
 })();
 </script>
 </body>
