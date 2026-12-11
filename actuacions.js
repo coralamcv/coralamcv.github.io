@@ -1,10 +1,20 @@
 /* ACTUACIONS I CONCERTS DE LA CORAL
    Cada actuació és un bloc entre { }. Per afegir-ne una, copieu un bloc, enganxeu-lo i canvieu-ne les dades.
    - data: "AAAA-MM-DD" (si no se sap el dia: "AAAA-MM", o només "AAAA")
+   - dataText (opcional): com s'ha d'escriure la data a la web si no és segura, p. ex. "13 o 14/3/2027"
+     (a "data" poseu-hi el darrer dia possible, perquè s'ordeni bé)
    - repertori: els títols tal com surten a la web, entre cometes i separats per comes
    - enllac: adreça de fotos o vídeo (opcional); deixeu "" si no n'hi ha
    L'ordre no importa: la pàgina les ordena per data i separa les previstes de les fetes. */
 var ACTUACIONS = [
+  { data:"2027-07-02", hora:"", lloc:"Castell de Sant Marçal", poblacio:"Cerdanyola del Vallès",
+    motiu:"Concert del Castell", repertori:[], enllac:"", notes:"" },
+  { data:"2027-04-04", dataText:"3 o 4/4/2027", hora:"Hora per determinar", lloc:"Ateneu de Cerdanyola", poblacio:"Cerdanyola del Vallès",
+    motiu:"Concert amb l'OC de Sabadell", repertori:["Stabat Mater, op. 138","Ave Verum (versió en Re)"],
+    enllac:"", notes:"Data per confirmar" },
+  { data:"2027-03-14", dataText:"13 o 14/3/2027", hora:"Hora per determinar", lloc:"", poblacio:"Sabadell",
+    motiu:"Concert amb l'OC de Sabadell", repertori:["Stabat Mater, op. 138","Ave Verum (versió en Re)"],
+    enllac:"", notes:"Data per confirmar" },
   { data:"2026-12-20", hora:"18:00", lloc:"Església parroquial de Sant Fost", poblacio:"Sant Fost de Campsentelles",
     motiu:"Concert de Nadal amb el Cor Ampacanta",
     repertori:["Sanctus - Benedictus (Missa brevis)","Ave Verum (versió en Re)","Cançó de bres per a una princesa negra","Santa Nit (Oltra)","Satin Doll","Allà en un pessebre","Els àngels de la glòria","El noi de la mare","El dimoni escuat"],

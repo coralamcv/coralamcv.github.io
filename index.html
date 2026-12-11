@@ -4192,7 +4192,7 @@ obreTemporada(location.hash);
   fetes.sort(function(a,b){ return fi(a.data)>fi(b.data)?-1:1; });
   function fitxa(a){
     var lloc=[a.lloc,a.poblacio].filter(Boolean).join(', ');
-    var h='<li><b>'+esc(dataText(a.data))+(a.hora?' · '+esc(a.hora):'')+'</b> — <b>'+esc(a.motiu)+'</b>';
+    var h='<li><b>'+esc(a.dataText||dataText(a.data))+(a.hora?' · '+esc(a.hora):'')+'</b> — <b>'+esc(a.motiu)+'</b>';
     if(lloc) h+='<br><small>'+esc(lloc)+'</small>';
     if(a.repertori && a.repertori.length){
       h+='<br><small>Repertori: '+a.repertori.map(function(p){
