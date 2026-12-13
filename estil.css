@@ -336,3 +336,6 @@ body.amb-reproductor { padding-bottom: 5em; }
 .act-buit { margin: 0.3em 0 0.6em; font-style: italic; color: #555; }
 .act-fetes > summary { cursor: pointer; font-weight: bold; color: #724F8F; margin: 0.5em 0; }
 .act-any { font-size: 0.95em; margin: 0.6em 0 0.1em; border-bottom: 1px solid #ddd; }
+
+/* Subapartats de Fotos, vídeos i àudios (13/12/2026) */
+h3.subseccio { font-family: arial, helvetica, sans-serif; font-size: 1.2em; color: #724F8F; margin: 0.8em 0.7em 0.2em; }
