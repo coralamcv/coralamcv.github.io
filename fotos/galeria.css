@@ -1,6 +1,7 @@
 /* Galeries de fotos de la Coral de l'AMCV */
 * { box-sizing: border-box; }
-body { margin: 0; font-family: arial, helvetica, sans-serif; background: #f4f1f7; color: #222; }
+body { margin: 0; font-family: arial, helvetica, sans-serif; color: #222;
+       background: linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,.45)), url(../imatges/logo3.jpg); background-attachment: fixed; }
 header { background: #D9D9D9; padding: 0.8em 1em; border-bottom: 3px solid #724F8F; }
 header h1 { margin: 0; font-size: 1.5em; color: #724F8F; }
 header p { margin: 0.3em 0 0; font-size: 0.95em; }
