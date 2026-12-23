@@ -4216,7 +4216,7 @@ obreTemporada(location.hash);
   html+= previstes.length ? '<ul>'+previstes.map(fitxa).join('')+'</ul>' : '<p class="act-buit">No hi ha cap actuació prevista de moment.</p>';
   /* Mentre l'arxiu d'actuacions passades no estigui complet, es mostra un avís.
      Per ensenyar-les, canvieu false per true. */
-  var MOSTRA_FETES=false;
+  var MOSTRA_FETES=true;
   if(!MOSTRA_FETES){
     html+='<details class="act-fetes"><summary>Actuacions realitzades</summary>'+
           '<p class="act-buit">En construcció: properament hi trobareu les actuacions i concerts dels darrers anys.</p></details>';
