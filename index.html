@@ -4202,7 +4202,10 @@ obreTemporada(location.hash);
   function fitxa(a){
     var lloc=[a.lloc,a.poblacio].filter(Boolean).join(', ');
     var h='<li><b>'+esc(a.dataText||dataText(a.data))+(a.hora?' · '+esc(a.hora):'')+'</b> — <b>'+esc(a.motiu)+'</b>';
-    if(lloc) h+='<br><small>'+esc(lloc)+'</small>';
+    if(lloc){
+      var mapa=a.mapa||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lloc));
+      h+='<br><small><a href="'+esc(mapa)+'" target="_blank" title="Veure al mapa">&#128205; '+esc(lloc)+'</a></small>';
+    }
     if(a.repertori && a.repertori.length){
       h+='<br><small>Repertori: '+a.repertori.map(function(p){
         return '<a href="#cerca" class="act-peca" data-peca="'+esc(p)+'">'+esc(p)+'</a>';
