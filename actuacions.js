@@ -38,6 +38,8 @@ var ACTUACIONS = [
   { data:"2024-12-01", hora:"", lloc:"Ateneu de Cerdanyola", poblacio:"Cerdanyola del Vallès",
     motiu:"Òpera Orfeo ed Euridice", repertori:["Orfeo ed Eurídice"],
     enllac:"https://photos.app.goo.gl/a7j3vV8U9oY4X28Z9", notes:"Vídeo" },
+  { data:"2022-10-01", hora:"", lloc:"", poblacio:"",
+    motiu:"Actuació en un casament", repertori:[], enllac:"", notes:"" },
   { data:"2019-09-11", hora:"12:00", lloc:"Plaça Francesc Layret (Ajuntament)", poblacio:"Cerdanyola del Vallès",
     motiu:"Concert de la Diada Nacional de Catalunya", repertori:[], enllac:"", notes:"" },
   { data:"2019-05-25", hora:"", lloc:"", poblacio:"Els Guiamets",
