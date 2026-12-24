@@ -3,7 +3,8 @@
    - data: "AAAA-MM-DD" (si no se sap el dia: "AAAA-MM", o només "AAAA")
    - dataText (opcional): com s'ha d'escriure la data a la web si no és segura, p. ex. "13 o 14/3/2027"
      (a "data" poseu-hi el darrer dia possible, perquè s'ordeni bé)
-   - repertori: els títols tal com surten a la web, entre cometes i separats per comes
+   - repertori: els títols tal com surten a la web, entre cometes i separats per comes.
+     Una peça que no és a la web s'escriu així: {nom:"Virolai"} (surt sense enllaç)
    - enllac: adreça de fotos o vídeo (opcional); deixeu "" si no n'hi ha
    - mapa (opcional): adreça de Google Maps del lloc. Si no n'hi ha, la pàgina en busca una amb el lloc i la població
    L'ordre no importa: la pàgina les ordena per data i separa les previstes de les fetes. */
@@ -27,14 +28,20 @@ var ACTUACIONS = [
   { data:"2026-11-21", hora:"De 19:00 a 20:30", lloc:"Teatre de l'Ateneu Municipal", poblacio:"Cerdanyola del Vallès",
     motiu:"Concert de Santa Cecília de l'AMCV", repertori:[],
     enllac:"https://www.amcv.cat/ca/esdeveniments/concert-de-santa-cecilia-de-l-amcv/", notes:"Més informació (web de l'AMCV)" },
+  { data:"2026-10-11", hora:"12:00", lloc:"La Salle Bonanova", poblacio:"Barcelona",
+    motiu:"Casament",
+    repertori:["Canticorum Iubilo","Hallelujah",{nom:"Virolai"},"Da pacem dominus","Sanctus - Benedictus (Missa brevis)","Dona Nobis Pacem","Ave Maria (Liszt)","Himne de la Cinta"],
+    enllac:"", notes:"" },
   { data:"2026-09-11", hora:"De 10:00 a 11:30", lloc:"Plaça Onze de Setembre", poblacio:"Cerdanyola del Vallès",
-    motiu:"Actuació per la Diada Nacional de Catalunya", repertori:[],
+    motiu:"Actuació per la Diada Nacional de Catalunya", repertori:["El cant de la Senyera","Els segadors"],
     enllac:"https://www.amcv.cat/ca/esdeveniments/actuacio-per-la-diada-nacional-de-catalunya-a-cerdanyola/", notes:"Més informació (web de l'AMCV)" },
   { data:"2026-07-03", hora:"21:30", lloc:"Jardins del Castell de Sant Marçal", poblacio:"Cerdanyola del Vallès",
     motiu:"XXIV Concert d'Estiu al Castell de Sant Marçal — Varietats al Castell: Perquè la vida és un cabaret", repertori:[],
     enllac:"https://www.amcv.cat/ca/esdeveniments/xxivna-edicio-del-concert-d-estiu-al-castell-de-sant-marcal/", notes:"Més informació (web de l'AMCV)" },
   { data:"2026-04-11", hora:"19:00", lloc:"Ateneu de Cerdanyola", poblacio:"Cerdanyola del Vallès",
-    motiu:"Concert Trobada de Corals", repertori:[], enllac:"", notes:"" },
+    motiu:"Concert Trobada de Corals",
+    repertori:["La gavina","Alfonsina y el mar","Balada de la luna, luna","Caminito del indio","When I'm sixty-four","Cançó de bres per a una princesa negra","Joia en el món"],
+    enllac:"", notes:"" },
   { data:"2024-12-01", hora:"", lloc:"Ateneu de Cerdanyola", poblacio:"Cerdanyola del Vallès",
     motiu:"Òpera Orfeo ed Euridice", repertori:["Orfeo ed Eurídice"],
     enllac:"https://photos.app.goo.gl/a7j3vV8U9oY4X28Z9", notes:"Vídeo" },

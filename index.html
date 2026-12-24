@@ -4208,6 +4208,7 @@ obreTemporada(location.hash);
     }
     if(a.repertori && a.repertori.length){
       h+='<br><small>Repertori: '+a.repertori.map(function(p){
+        if(p && typeof p==='object') return esc(p.nom);   /* peça que no és a la web */
         return '<a href="#cerca" class="act-peca" data-peca="'+esc(p)+'">'+esc(p)+'</a>';
       }).join(' · ')+'</small>';
     }
