@@ -4218,7 +4218,10 @@ obreTemporada(location.hash);
     }
     if(a.repertori && a.repertori.length){
       h+='<br><small>Repertori: '+a.repertori.map(function(p){
-        if(p && typeof p==='object') return esc(p.nom);   /* peça que no és a la web */
+        if(p && typeof p==='object'){
+          if(p.temporada) return '<a href="#'+esc(p.temporada)+'" class="act-peca" data-temporada="'+esc(p.temporada)+'" data-peca="'+esc(p.nom)+'">'+esc(p.nom)+'</a>';
+          return esc(p.nom);   /* peça que no és a la web */
+        }
         return '<a href="#cerca" class="act-peca" data-peca="'+esc(p)+'">'+esc(p)+'</a>';
       }).join(' · ')+'</small>';
     }
@@ -4250,6 +4253,17 @@ obreTemporada(location.hash);
     if(!a) return;
     ev.preventDefault(); ev.stopPropagation();
     var c=document.getElementById('cerca');
+    var tp=a.getAttribute('data-temporada');
+    if(tp){   /* peça d'una temporada concreta: s'obre la temporada i es marca la peça */
+      if(c.value){ c.value=''; c.dispatchEvent(new Event('input')); }
+      var d=document.getElementById(tp); if(!d) return;
+      d.open=true;
+      var nom=a.getAttribute('data-peca').toLowerCase(), lis=d.querySelectorAll('li'), li=null;
+      for(var i=0;i<lis.length;i++){ var b=lis[i].querySelector('b'); if(b && b.textContent.replace(/[\s.,:]+$/,'').toLowerCase()===nom){ li=lis[i]; break; } }
+      var on=li||d; on.scrollIntoView({behavior:'smooth',block:'center'});
+      if(li){ li.style.transition='background 1s'; li.style.background='#e6dcef'; setTimeout(function(){ li.style.background=''; },2500); }
+      return;
+    }
     c.value=a.getAttribute('data-peca').replace(/[()]/g,' ').replace(/\s+/g,' ').trim(); c.dispatchEvent(new Event('input'));
     c.scrollIntoView({behavior:'smooth',block:'start'});
   });
